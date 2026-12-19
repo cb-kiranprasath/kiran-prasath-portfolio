@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>kiran prasath · security engineering</title>
+  <meta name="description" content="The work behind the resume: SOC, cloud security, EDR, and email security, told as the problem and the way it was handled." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Jersey+15&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="#top">kiran</a>
+    <nav aria-label="main">
+      <a href="#pillars">pillars</a>
+      <a href="#tools">tools</a>
+      <a href="#incidents">incidents</a>
+      <a href="#about">about</a>
+    </nav>
+    <a class="btn grass" href="mailto:kiranprasath.a@gmail.com">email →</a>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="intro">
+      <div class="hero-copy">
+        <h1>hey, i'm kiran.</h1>
+        <p>senior security engineer. i run the work across the soc, cloud, endpoints, and email, and i build the tools that take the repeat work off the analysts.</p>
+        <div class="hero-actions">
+          <a class="btn grass" href="#pillars">see the work</a>
+          <a class="btn ink" href="#tools">tools i built</a>
+        </div>
+      </div>
+      <svg class="scene" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <rect width="1440" height="640" fill="#8cc8f5"/>
+        <g fill="#f7fcff">
+          <rect x="96" y="86" width="18" height="12"/><rect x="114" y="74" width="42" height="12"/><rect x="156" y="86" width="36" height="12"/><rect x="132" y="62" width="28" height="12"/>
+          <rect x="1048" y="98" width="22" height="12"/><rect x="1070" y="84" width="54" height="14"/><rect x="1124" y="98" width="40" height="12"/><rect x="1092" y="70" width="30" height="14"/>
+          <rect x="1288" y="132" width="46" height="10"/><rect x="1304" y="120" width="28" height="12"/>
+        </g>
+        <polygon points="0,390 90,330 170,356 250,300 360,348 470,286 590,350 710,268 840,346 960,292 1080,352 1200,300 1320,348 1440,310 1440,640 0,640" fill="#79b0dc"/>
+        <polygon points="0,430 120,372 230,404 340,348 470,410 610,344 760,412 900,356 1040,418 1180,360 1320,414 1440,372 1440,640 0,640" fill="#8eae55"/>
+        <rect x="0" y="468" width="1440" height="172" fill="#7da33a"/>
+        <g fill="#6b911e">
+          <rect x="0" y="512" width="1440" height="16"/>
+          <rect x="70" y="552" width="22" height="8"/><rect x="210" y="568" width="30" height="8"/><rect x="480" y="544" width="18" height="8"/><rect x="790" y="560" width="26" height="8"/><rect x="1210" y="538" width="24" height="8"/>
+        </g>
+        <g fill="#4f7a28">
+          <rect x="78" y="392" width="10" height="46"/><rect x="62" y="372" width="42" height="24"/><rect x="70" y="356" width="26" height="18"/>
+          <rect x="168" y="408" width="10" height="38"/><rect x="154" y="390" width="38" height="22"/>
+          <rect x="1248" y="400" width="10" height="42"/><rect x="1232" y="378" width="42" height="26"/><rect x="1240" y="362" width="26" height="18"/>
+        </g>
+        <g>
+          <rect x="1088" y="348" width="14" height="78" fill="#3e4c2c"/>
+          <rect x="1076" y="332" width="38" height="18" fill="#2c3820"/>
+          <rect x="1092" y="308" width="6" height="26" fill="#1c2431"/>
+          <rect x="1084" y="300" width="22" height="10" fill="#ffb547"/>
+        </g>
+        <g>
+          <rect x="248" y="392" width="150" height="96" fill="#f3ead4" stroke="#1c2431" stroke-width="6"/>
+          <polygon points="236,396 323,348 410,396" fill="#1c2431"/>
+          <rect x="268" y="416" width="44" height="32" fill="#8cc8f5" stroke="#1c2431" stroke-width="4"/>
+          <rect x="328" y="416" width="48" height="28" fill="#1c2431"/>
+          <rect x="336" y="424" width="10" height="8" fill="#c6f54e"/>
+          <rect x="352" y="424" width="10" height="8" fill="#ffb547"/>
+          <rect x="300" y="448" width="36" height="40" fill="#6b911e" stroke="#1c2431" stroke-width="4"/>
+        </g>
+      </svg>
+      <p class="dither" aria-hidden="true"></p>
+    </section>
+
+    <section class="stats" aria-label="selected results">
+      <article><strong>1,000+</strong><span>endpoints under edr and cdr coverage</span></article>
+      <article><strong>100+</strong><span>cloud accounts across aws, gcp, and azure</span></article>
+      <article><strong>70–80% → 100%</strong><span>runtime sensor coverage after the gap was closed</span></article>
+      <article><strong>30% → 80%</strong><span>threat-advisory triage coverage</span></article>
+    </section>
+
+    <section id="pillars">
+      <div class="section-head">
+        <h2>four pillars. the problem, then the fix.</h2>
+        <p>the resume lists the tools. these are the operational problems behind them, and the way each one was handled.</p>
+      </div>
+
+      <article class="case">
+        <p class="kicker">01 · soc</p>
+        <h3>the queue was moving. the operation was hard to see.</h3>
+        <div class="split">
+          <div>
+            <p class="label">problem</p>
+            <p>Alerts, tickets, vendor handoff, and leadership reporting lived in different places. SLA risk showed up late. Noisy rules stayed noisy. A busy week meant threat feeds and follow-up were the first things skipped. The SOC could close tickets and still have no clean picture of what was late, what was ignored, and what needed a deeper investigation.</p>
+          </div>
+          <div>
+            <p class="label">how it was solved</p>
+            <p>Security operations was treated as a program. SIEM infrastructure on Wazuh covered rule writing, log onboarding, correlation, and quarterly maintenance, including disaster-recovery tests and credential rotation. Playbooks and escalation gave L1 a path, and harder cases came up for L2 investigation. Ticket hygiene was checked against SLA. Vendor work, including proofs of concept for Abnormal, Okta Identity Threat Protection, and Orca CDR, was owned rather than left as a demo. SOC metrics went to leadership on a quarterly rhythm, from one place instead of a last-minute collection.</p>
+          </div>
+        </div>
+        <p class="mark">the shift was from reacting to the queue to running the queue: detection, follow-up, and a metric a leader can read.</p>
+      </article>
+
+      <article class="case">
+        <p class="kicker">02 · cloud security</p>
+        <h3>the estate grew past what one cloud’s native tools could watch.</h3>
+        <div class="split">
+          <div>
+            <p class="label">problem</p>
+            <p>Posture, vulnerability management, and cloud detection started on AWS native services. That held while the estate was mostly one cloud. It stopped keeping pace once production, development, and proof-of-concept accounts spread across AWS, GCP, and Azure. The same period turned up practical exposure: IAM keys left unrotated, public buckets, stale users, and emergency access that depended on an admin IAM user. WAF logs arriving raw in the SIEM made the detections behind them noisier than they needed to be.</p>
+          </div>
+          <div>
+            <p class="label">how it was solved</p>
+            <p>CSPM, cloud detection and response, and vulnerability management moved onto Orca so posture had one view across 100+ accounts. Critical findings were worked to closure, including 40+ production IAM keys unrotated beyond 90 days and publicly exposed S3 buckets. Monthly VMDR cycles kept cloud workloads on a patch rhythm. Account guardrails used Service Control Policies. Break-glass access was rebuilt on native AWS services, with access control and monitoring, so emergency privilege was no longer a standing admin path. WAF stayed on AWS-native controls, and a Lambda layer filtered the logs before they reached the SIEM.</p>
+          </div>
+        </div>
+        <p class="mark">cloud security became a multi-cloud operating rhythm: find the gap, close the critical ones, and keep the guardrail from letting the same gap return.</p>
+      </article>
+
+      <article class="case">
+        <p class="kicker">03 · edr</p>
+        <h3>an endpoint without a working sensor is simply not visible.</h3>
+        <div class="split">
+          <div>
+            <p class="label">problem</p>
+            <p>Coverage looked acceptable until the inventories were compared. Jamf, JumpCloud, and CrowdStrike did not agree, and the manual cross-check was slow enough that it ran too rarely. Sensor coverage sat around 70–80%. Machines with a missing, stale, or unhealthy sensor were an attack surface nobody was watching. Rolling out an agent was only half the job. The SOC also needed a way to tune detections and respond on macOS and Windows.</p>
+          </div>
+          <div>
+            <p class="label">how it was solved</p>
+            <p>CrowdStrike moved from proof of concept to an enterprise rollout, with custom rules and a response workflow the SOC could run. Coverage reconciliation now compares Jamf, JumpCloud, and CrowdStrike continuously. Where production inventory and sensor health disagree, the gap is visible and the sensor can be deployed instead of waiting for the next audit. That work took runtime sensor coverage from 70–80% to 100%. Detection tuning and sensor-state management now cover 1,000+ endpoints. Endpoint flaws found on user machines were cleaned up with the IT team.</p>
+          </div>
+        </div>
+        <p class="mark">edr became a coverage problem first, and a detection problem second. a rule cannot fire on a machine the sensor never reached.</p>
+      </article>
+
+      <article class="case">
+        <p class="kicker">04 · email security</p>
+        <h3>the inbox was the control, and users were the sensors.</h3>
+        <div class="split">
+          <div>
+            <p class="label">problem</p>
+            <p>There was no dedicated email security tool. Phishing that reached people was handled mainly because a user reported it. Each report then needed a manual first pass: headers, SPF, DKIM, DMARC, and a look at the URL or attachment. The pile grew faster than L1 could clear it, which delayed the one message that actually mattered. A separate identity incident showed the next failure: smishing led to stolen credentials and an account takeover that surfaced only after the user noticed.</p>
+          </div>
+          <div>
+            <p class="label">how it was solved</p>
+            <p>Abnormal was brought in so phishing defense no longer started at the user report. Account-takeover protection was added across enterprise tools. Reported mail still gets handled, and a phishing triage agent now does the repetitive first pass so analysts are not spending the queue on the same header checks. After the smishing case, an Okta anomaly agent was built to flag likely account takeover for review, instead of waiting for the next person to report it.</p>
+          </div>
+        </div>
+        <p class="mark">email security moved earlier: stop more of the mail before it lands, and catch the identity abuse that starts after a credential is stolen.</p>
+      </article>
+    </section>
+
+    <section id="tools" class="paper">
+      <div class="section-head">
+        <h2>tools i built. each one started as a problem.</h2>
+        <p>open a card for the thinking behind it. these are the pieces that took repeat work off the analysts.</p>
+      </div>
+      <div class="tool-grid">
+        <details class="tool">
+          <summary>
+            <span class="chips"><i>soc</i><i>volume</i></span>
+            <strong>phishing triage agent</strong>
+            <em>user reports arrived faster than l1 could clear them.</em>
+          </summary>
+          <p>Every reported message needed the same first pass before anyone could say whether it was the real phish: headers, SPF, DKIM, DMARC, and a look at the URL or attachment. The agent does that repetitive pass, including detonation, so the queue is not blocked on work that looks identical from one report to the next.</p>
+        </details>
+        <details class="tool">
+          <summary>
+            <span class="chips"><i>identity</i><i>after an incident</i></span>
+            <strong>identity anomaly agent</strong>
+            <em>the smishing case was found after the user noticed.</em>
+          </summary>
+          <p>Credential compromise through smishing showed that waiting for a user report was late. The agent watches Okta behavior for likely account takeover and flags it for review. The incident response became a standing detection.</p>
+        </details>
+        <details class="tool">
+          <summary>
+            <span class="chips"><i>edr</i><i>coverage</i></span>
+            <strong>edr coverage reconciliation</strong>
+            <em>three inventories, and no continuous answer for which machine was unprotected.</em>
+          </summary>
+          <p>Jamf, JumpCloud, and CrowdStrike were compared by hand, too rarely. A missing or unhealthy sensor stayed invisible until someone had time to look. The tool keeps that comparison running, so sensor gaps surface without waiting for a manual audit.</p>
+        </details>
+        <details class="tool">
+          <summary>
+            <span class="chips"><i>edr</i><i>70–80% → 100%</i></span>
+            <strong>sensor state platform</strong>
+            <em>coverage sat low because the gap was hard to see.</em>
+          </summary>
+          <p>Knowing a sensor product was deployed was not the same as knowing every production asset was covered. The platform diffs asset inventory against sensor version and health, deploys where a gap is found, and keeps a trend view. Runtime sensor coverage moved from 70–80% to 100%.</p>
+        </details>
+        <details class="tool">
+          <summary>
+            <span class="chips"><i>hunting</i><i>30% → 80%</i></span>
+            <strong>threat hunting automation</strong>
+            <em>feeds were read when someone had time, which was often not that week.</em>
+          </summary>
+          <p>Advisories, zero-days, and high-exploitability CVEs were being read by hand and matched to the environment. The automation builds environment context and does the first relevance pass: exposure, impacted assets, and a remediation starting point. Triage coverage moved from 30% to 80%.</p>
+        </details>
+        <details class="tool">
+          <summary>
+            <span class="chips"><i>sla</i><i>follow-up</i></span>
+            <strong>jira sla follow-up agent</strong>
+            <em>a missed follow-up was usually noticed after the sla was already at risk.</em>
+          </summary>
+          <p>Ticket follow-up had been a manual tracking habit. The agent watches ticket state and flags items heading toward a breach while there is still time to act.</p>
+        </details>
+        <details class="tool">
+          <summary>
+            <span class="chips"><i>governance</i><i>leadership</i></span>
+            <strong>soc governance dashboard</strong>
+            <em>leadership reviews were assembled by hand, every time.</em>
+          </summary>
+          <p>The SOC could be busy and still be unable to show what was late or noisy without collecting it again. The dashboard holds SLA, untouched tickets, alert quality, true and false positives, noise-to-signal tuning, shift handover, and daily metrics in one view.</p>
+        </details>
+        <details class="tool">
+          <summary>
+            <span class="chips"><i>waf</i><i>siem signal</i></span>
+            <strong>waf log middleware</strong>
+            <em>raw edge logs were making downstream detections noisier.</em>
+          </summary>
+          <p>WAF logs were arriving in the SIEM in a form the detection rules had to fight. A Lambda layer filters and parses those logs before ingestion, so the SIEM stores a cleaner signal.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="incidents">
+      <div class="section-head">
+        <h2>incidents. the type, and the way it was handled.</h2>
+        <p>four cases. each one is the event, then the response that closed it or changed the detection after it.</p>
+      </div>
+      <div class="incident-list">
+        <article>
+          <p class="kicker">supply chain</p>
+          <h3>shai-hulud</h3>
+          <p class="label">what happened</p>
+          <p>An automated package update pulled a malicious package into the ecosystem. It harvested credentials and published them externally. The SOC learned the company was affected from an external researcher’s report.</p>
+          <p class="label">how it was handled</p>
+          <p>Containment came first, then credential rotation. The package ecosystem was searched to confirm the blast radius and that exposure had not spread further. IOA and IOC detections were written from the incident, and package intake was put under tighter governance.</p>
+        </article>
+        <article>
+          <p class="kicker">identity</p>
+          <h3>okta account takeover</h3>
+          <p class="label">what happened</p>
+          <p>A user reported suspicious activity. L1 triage escalated it. The root cause was smishing that compromised the user’s credentials.</p>
+          <p class="label">how it was handled</p>
+          <p>Containment and remediation closed the account abuse. The investigation did not stop at the ticket. It led to the Okta anomaly agent, so similar identity abuse has a detection path after the incident.</p>
+        </article>
+        <article>
+          <p class="kicker">cloud credential</p>
+          <h3>iam key compromise</h3>
+          <p class="label">what happened</p>
+          <p>GuardDuty flagged unauthorized use of an IAM key. The investigation confirmed the credential had been leaked. An earlier case of the same type started from an anomalous usage pattern on a production service-user key.</p>
+          <p class="label">how it was handled</p>
+          <p>The live session was revoked, the exposure was contained, the IAM policy was hardened, and the credential was rotated after the cause was identified. The point of the rotation was to close the path, not only to replace the secret.</p>
+        </article>
+        <article>
+          <p class="kicker">application to host</p>
+          <h3>graphql injection to remote execution</h3>
+          <p class="label">what happened</p>
+          <p>A production GraphQL endpoint was exploited through SQL injection. Database credentials were compromised, and remote code execution followed.</p>
+          <p class="label">how it was handled</p>
+          <p>GuardDuty and runtime detection flagged the execution and the anomalous network activity. Those alerts triggered containment and response. The useful lesson for the program was that the application bug and the cloud detection had to be read as one incident.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="challenges">
+      <div class="section-head">
+        <h2>secops challenges. small fixes that removed a repeated step.</h2>
+        <p>not every improvement was a platform. several were narrow changes that stopped the same manual tax from coming back every week.</p>
+      </div>
+      <div class="challenge-grid">
+        <article>
+          <h3>shift handover lived in chat and memory</h3>
+          <p>The next shift could not see what was still open without asking. Handover reports and daily metrics were added to the governance view, so the state of the queue survived the shift change.</p>
+        </article>
+        <article>
+          <h3>noisy rules trained people to ignore alerts</h3>
+          <p>True-positive and false-positive ratio, plus noise-to-signal tuning, became part of the operating review. A rule that fires constantly was treated as a defect, not as proof the SOC was busy.</p>
+        </article>
+        <article>
+          <h3>attack-surface hits had no owner after the alert</h3>
+          <p>Dark-web, lookalike-domain, and typosquat monitoring only helps if the scope is this company’s exposure and the SOC triages what comes back. Leaked-credential findings were tracked through remediation, not left as a feed.</p>
+        </article>
+        <article>
+          <h3>emergency access was too easy to misuse</h3>
+          <p>The old break-glass path used multiple users and an IAM user with admin privilege. The replacement is a monitored path on native AWS services, with access control around who can take it.</p>
+        </article>
+        <article>
+          <h3>cloud findings aged without a close date</h3>
+          <p>IAM assessments looked for stale users, unrotated keys, and over-permissive access. Remediation was driven to closure instead of stopping at the finding.</p>
+        </article>
+        <article>
+          <h3>siem upkeep was invisible until something broke</h3>
+          <p>Quarterly SIEM maintenance included disaster-recovery testing and credential rotation, so the detection platform itself stayed operable.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div>
+        <h2>a bit about the work.</h2>
+        <p>i’m kiran prasath, a senior security engineer at chargebee. the day-to-day is security operations, cloud security, and incident response. the recent build work is automation that cuts the manual load: phishing triage, identity anomaly detection, endpoint coverage, and threat hunting.</p>
+        <p>before the senior role, the work was asm, siem infrastructure, and the soc program, with contribution across cdr, edr, cspm, and vulnerability management. earlier than that, a year as a cloud production engineer, running monitoring and production incidents on aws.</p>
+        <p>b.tech, information security and digital forensics. certified soc expert. itil.</p>
+      </div>
+      <aside>
+        <h3>right now</h3>
+        <ul>
+          <li>l2 escalation for cases that need a deeper investigation</li>
+          <li>edr and cdr across 1,000+ endpoints</li>
+          <li>soc metrics for the quarterly leadership review</li>
+        </ul>
+        <h3>what i use</h3>
+        <div class="chips stack">
+          <i>wazuh</i><i>crowdstrike</i><i>orca</i><i>abnormal</i><i>okta</i><i>aws waf</i><i>guardduty</i><i>lambda</i><i>jira</i><i>jamf</i><i>jumpcloud</i>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <section class="close" id="contact">
+    <svg class="scene dusk" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <rect width="1440" height="720" fill="#f0a07a"/>
+      <rect width="1440" height="250" fill="#c9a0d8"/>
+      <rect y="160" width="1440" height="160" fill="#f3b48a"/>
+      <g fill="#f8e0d2">
+        <rect x="160" y="78" width="70" height="12"/><rect x="184" y="64" width="40" height="14"/>
+        <rect x="1120" y="108" width="64" height="12"/>
+      </g>
+      <polygon points="0,470 180,390 340,450 520,370 720,460 920,380 1120,455 1300,400 1440,450 1440,720 0,720" fill="#6d7ea8"/>
+      <polygon points="0,530 220,460 430,530 640,450 860,535 1080,465 1280,530 1440,480 1440,720 0,720" fill="#5f7a3a"/>
+      <rect x="0" y="590" width="1440" height="130" fill="#6b911e"/>
+    </svg>
+    <div class="close-copy">
+      <h2>hiring for this kind of problem? <span>say hi.</span></h2>
+      <div class="contact-card">
+        <p>write if a pillar here matches the work you need owned. i read everything.</p>
+        <div class="hero-actions">
+          <a class="btn grass" href="mailto:kiranprasath.a@gmail.com">email →</a>
+          <button class="btn ink" type="button" id="copy-email">copy email</button>
+        </div>
+        <a class="mail" href="mailto:kiranprasath.a@gmail.com">kiranprasath.a@gmail.com</a>
+        <p class="phone">+91 73582 00854</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>kiran prasath · security engineering</span>
+    <a href="#top">back to top ↑</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
