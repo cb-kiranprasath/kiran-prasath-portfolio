@@ -85,15 +85,15 @@
 
       <article class="case">
         <p class="kicker">01 · soc</p>
-        <h3>the queue was moving. the operation was hard to see.</h3>
+        <h3>first-line triage changes shift. the program still has to hold.</h3>
         <div class="split">
           <div>
             <p class="label">problem</p>
-            <p>Alerts, tickets, vendor handoff, and leadership reporting lived in different places. SLA risk showed up late. Noisy rules stayed noisy. A busy week meant threat feeds and follow-up were the first things skipped. The SOC could close tickets and still have no clean picture of what was late, what was ignored, and what needed a deeper investigation.</p>
+            <p>The SOC runs with vendor-supported first-line triage, so the program only holds if the infrastructure, playbooks, and governance make the work repeatable whoever is on shift. Alerts, tickets, handoff, and leadership reporting lived in different places. SLA risk showed up late. A SIEM that quietly degrades is worse than one that is visibly down. As log volume grew, indexer disk kept crossing capacity, and each time it became a manual resize.</p>
           </div>
           <div>
             <p class="label">how it was solved</p>
-            <p>Security operations was treated as a program. SIEM infrastructure on Wazuh covered rule writing, log onboarding, correlation, and quarterly maintenance, including disaster-recovery tests and credential rotation. Playbooks and escalation gave L1 a path, and harder cases came up for L2 investigation. Ticket hygiene was checked against SLA. Vendor work, including proofs of concept for Abnormal, Okta Identity Threat Protection, and Orca CDR, was owned rather than left as a demo. SOC metrics went to leadership on a quarterly rhythm, from one place instead of a last-minute collection.</p>
+            <p>Security operations was treated as a program. Wazuh covers rule writing, log onboarding, correlation, and a quarterly pass on controls, ingestion, dashboards, disaster-recovery tests, and credential rotation. When indexer disk crossed the CloudWatch threshold, a Lambda now expands the disk, so that failure is no longer a recurring fire drill. A longer-term move from EC2 to a managed SIEM service is still in progress. SLA gaps are tracked and surfaced. Playbooks give L1 a path, and harder cases come up for L2 investigation. Before a new vendor L1 analyst starts, talent and skill expectations are mapped so ramp-up is planned. Metrics go to leadership quarterly. The first slice of analyst support is threat-feed triage, which moved coverage from 30% to 80%. Judgment on the harder cases stays with the analyst.</p>
           </div>
         </div>
         <p class="mark">the shift was from reacting to the queue to running the queue: detection, follow-up, and a metric a leader can read.</p>
@@ -105,11 +105,11 @@
         <div class="split">
           <div>
             <p class="label">problem</p>
-            <p>Posture, vulnerability management, and cloud detection started on AWS native services. That held while the estate was mostly one cloud. It stopped keeping pace once production, development, and proof-of-concept accounts spread across AWS, GCP, and Azure. The same period turned up practical exposure: IAM keys left unrotated, public buckets, stale users, and emergency access that depended on an admin IAM user. WAF logs arriving raw in the SIEM made the detections behind them noisier than they needed to be.</p>
+            <p>The cloud problem was fragmentation. Posture, vulnerability tracking, and detection started on AWS-native services. That held while the estate was mostly one cloud. It broke down once production, development, and proof-of-concept accounts spread across AWS, GCP, and Azure: different consoles, different signal, and no single place to read a finding against real exposure. The same period turned up practical gaps. Production keys had gone unrotated, storage had drifted public, roles were broader than the job needed, and emergency access depended on multiple users with only a password in front of admin privilege. Container images in use had no central pull repository. The perimeter had no systematic WAF program across the product lines.</p>
           </div>
           <div>
             <p class="label">how it was solved</p>
-            <p>CSPM, cloud detection and response, and vulnerability management moved onto Orca so posture had one view across 100+ accounts. Critical findings were worked to closure, including 40+ production IAM keys unrotated beyond 90 days and publicly exposed S3 buckets. Monthly VMDR cycles kept cloud workloads on a patch rhythm. Account guardrails used Service Control Policies. Break-glass access was rebuilt on native AWS services, with access control and monitoring, so emergency privilege was no longer a standing admin path. WAF stayed on AWS-native controls, and a Lambda layer filtered the logs before they reached the SIEM.</p>
+            <p>CSPM, vulnerability management, and cloud detection moved onto Orca, so posture and runtime detection could be read together across 100+ accounts. Critical findings were closed, including 40+ production IAM keys unrotated beyond 90 days and publicly exposed S3 buckets. Runtime sensors were rolled out across EC2, EKS-on-EC2, and ECS Fargate. Monthly VMDR kept workloads on a patch rhythm, and image patching stayed tied to that cycle with the cloud team. Service Control Policies turned region and resource restrictions into account-level enforcement. Break-glass was rebuilt on native AWS services, with access control and monitoring. WAF now covers 5 product lines and 300+ web ACLs in front of application load balancers: AWS Managed Rules for the common attack classes, custom rules for this environment, and Shield for volumetric and bot traffic. A Lambda layer still filters WAF logs before they reach the SIEM.</p>
           </div>
         </div>
         <p class="mark">cloud security became a multi-cloud operating rhythm: find the gap, close the critical ones, and keep the guardrail from letting the same gap return.</p>
@@ -121,11 +121,11 @@
         <div class="split">
           <div>
             <p class="label">problem</p>
-            <p>Coverage looked acceptable until the inventories were compared. Jamf, JumpCloud, and CrowdStrike did not agree, and the manual cross-check was slow enough that it ran too rarely. Sensor coverage sat around 70–80%. Machines with a missing, stale, or unhealthy sensor were an attack surface nobody was watching. Rolling out an agent was only half the job. The SOC also needed a way to tune detections and respond on macOS and Windows.</p>
+            <p>A missing or stale sensor does not announce itself. The old check was manual: Jamf, JumpCloud, and CrowdStrike inventories compared by hand, slowly, and too rarely. Coverage sat around 70–80%, and “mostly covered” was treated as acceptable. Rolling out an agent was only half the job. The SOC also needed detections tuned to this environment, and a way to respond on macOS and Windows.</p>
           </div>
           <div>
             <p class="label">how it was solved</p>
-            <p>CrowdStrike moved from proof of concept to an enterprise rollout, with custom rules and a response workflow the SOC could run. Coverage reconciliation now compares Jamf, JumpCloud, and CrowdStrike continuously. Where production inventory and sensor health disagree, the gap is visible and the sensor can be deployed instead of waiting for the next audit. That work took runtime sensor coverage from 70–80% to 100%. Detection tuning and sensor-state management now cover 1,000+ endpoints. Endpoint flaws found on user machines were cleaned up with the IT team.</p>
+            <p>Coverage reconciliation compares Jamf, JumpCloud, and CrowdStrike continuously. The sensor state platform diffs live inventory against sensor health, deploys a sensor when a gap appears, and keeps a trend view of drift. That work moved runtime sensor coverage from 70–80% to 100%. CrowdStrike then moved from proof of concept to an enterprise rollout: the SOC monitoring the telemetry, custom detections and IOA/IOC logic for this environment, and cleanup with IT for the endpoint flaws the tool surfaced. Detection tuning and sensor-state management now cover 1,000+ endpoints.</p>
           </div>
         </div>
         <p class="mark">edr became a coverage problem first, and a detection problem second. a rule cannot fire on a machine the sensor never reached.</p>
@@ -137,11 +137,11 @@
         <div class="split">
           <div>
             <p class="label">problem</p>
-            <p>There was no dedicated email security tool. Phishing that reached people was handled mainly because a user reported it. Each report then needed a manual first pass: headers, SPF, DKIM, DMARC, and a look at the URL or attachment. The pile grew faster than L1 could clear it, which delayed the one message that actually mattered. A separate identity incident showed the next failure: smishing led to stolen credentials and an account takeover that surfaced only after the user noticed.</p>
+            <p>There was no dedicated email security layer. Phishing defense depended on a user noticing the message and reporting it, so malicious mail could land before anyone acted. Each report then needed the same manual first pass: headers, SPF, DKIM, DMARC, and detonation of the URL or attachment. The pile grew faster than L1 could clear it. A separate identity incident showed the next failure: smishing led to stolen credentials, and the account takeover surfaced only after the user noticed.</p>
           </div>
           <div>
             <p class="label">how it was solved</p>
-            <p>Abnormal was brought in so phishing defense no longer started at the user report. Account-takeover protection was added across enterprise tools. Reported mail still gets handled, and a phishing triage agent now does the repetitive first pass so analysts are not spending the queue on the same header checks. After the smishing case, an Okta anomaly agent was built to flag likely account takeover for review, instead of waiting for the next person to report it.</p>
+            <p>Abnormal was evaluated and brought in so detection no longer started at the user report, with account-takeover protection added across enterprise tools. Reported mail is still handled. A phishing triage agent now does the repetitive first pass, so analyst time goes to the ambiguous cases. After the smishing case, an Okta anomaly agent was built to flag likely account takeover for review, instead of waiting for the next person to report it.</p>
           </div>
         </div>
         <p class="mark">email security moved earlier: stop more of the mail before it lands, and catch the identity abuse that starts after a credential is stolen.</p>
@@ -160,7 +160,7 @@
             <strong>phishing triage agent</strong>
             <em>user reports arrived faster than l1 could clear them.</em>
           </summary>
-          <p>Every reported message needed the same first pass before anyone could say whether it was the real phish: headers, SPF, DKIM, DMARC, and a look at the URL or attachment. The agent does that repetitive pass, including detonation, so the queue is not blocked on work that looks identical from one report to the next.</p>
+          <p>Every reported message needed the same first pass before anyone could say whether it was the real phish: headers, SPF, DKIM, DMARC, and detonation of the URL or attachment. The agent does that repetitive pass, so analyst time goes to the ambiguous cases instead of checks that look identical from one report to the next.</p>
         </details>
         <details class="tool">
           <summary>
@@ -192,7 +192,7 @@
             <strong>threat hunting automation</strong>
             <em>feeds were read when someone had time, which was often not that week.</em>
           </summary>
-          <p>Advisories, zero-days, and high-exploitability CVEs were being read by hand and matched to the environment. The automation builds environment context and does the first relevance pass: exposure, impacted assets, and a remediation starting point. Triage coverage moved from 30% to 80%.</p>
+          <p>Advisories, zero-days, high-exploitability vulnerabilities, and RSS feeds were being read by hand and matched to the environment. A relevant threat could be missed simply because nobody reached that feed that week. The platform ingests the feeds, builds context on this environment, and uses agents for the first pass: relevance, exposure, impacted assets, and a remediation starting point. Triage coverage moved from 30% to 80%.</p>
         </details>
         <details class="tool">
           <summary>
@@ -216,7 +216,15 @@
             <strong>waf log middleware</strong>
             <em>raw edge logs were making downstream detections noisier.</em>
           </summary>
-          <p>WAF logs were arriving in the SIEM in a form the detection rules had to fight. A Lambda layer filters and parses those logs before ingestion, so the SIEM stores a cleaner signal.</p>
+          <p>Raw WAF log volume is mostly noise from a detection standpoint. A Lambda layer filters and parses those logs before they reach the SIEM, so the rules are not fighting the feed.</p>
+        </details>
+        <details class="tool">
+          <summary>
+            <span class="chips"><i>siem</i><i>capacity</i></span>
+            <strong>indexer disk expansion</strong>
+            <em>growing log volume kept filling the indexer disk.</em>
+          </summary>
+          <p>A one-time resize did not stop the next capacity failure. A Lambda triggered by CloudWatch thresholds expands the disk automatically, so the same outage stops coming back as a manual fire drill.</p>
         </details>
       </div>
     </section>
@@ -233,7 +241,7 @@
           <p class="label">what happened</p>
           <p>An automated package update pulled a malicious package into the ecosystem. It harvested credentials and published them externally. The SOC learned the company was affected from an external researcher’s report.</p>
           <p class="label">how it was handled</p>
-          <p>Containment came first, then credential rotation. The package ecosystem was searched to confirm the blast radius and that exposure had not spread further. IOA and IOC detections were written from the incident, and package intake was put under tighter governance.</p>
+          <p>Containment came first, then credential rotation. The package ecosystem was searched for the blast radius and to confirm exposure had not spread further. IOA and IOC detections were written from the incident, and package intake was put under tighter governance.</p>
         </article>
         <article>
           <p class="kicker">identity</p>
@@ -286,11 +294,19 @@
         </article>
         <article>
           <h3>cloud findings aged without a close date</h3>
-          <p>IAM assessments looked for stale users, unrotated keys, and over-permissive access. Remediation was driven to closure instead of stopping at the finding.</p>
+          <p>Posture findings were treated as a closure queue, alongside the move onto Orca. IAM assessments looked for stale users, unrotated keys, and over-permissive access, and remediation was driven to a close date instead of stopping at the finding.</p>
         </article>
         <article>
           <h3>siem upkeep was invisible until something broke</h3>
           <p>Quarterly SIEM maintenance included disaster-recovery testing and credential rotation, so the detection platform itself stayed operable.</p>
+        </article>
+        <article>
+          <h3>indexer disk kept filling as log volume grew</h3>
+          <p>Capacity failures were being handled as one-off resizes. A CloudWatch threshold now triggers a Lambda that expands the disk, so the same failure stops returning as a manual drill.</p>
+        </article>
+        <article>
+          <h3>vendor l1 ramp-up started from zero</h3>
+          <p>Talent and skill expectations are mapped before a new L1 analyst is onboarded, so ramp-up is a planned process rather than something the shift absorbs informally.</p>
         </article>
       </div>
     </section>
